@@ -7,6 +7,8 @@
 
 --text-file is one sentence per line, or a Piper csv (file.wav|text).
 Writes <out>/0001.wav ... and <out>/index.tsv (file<TAB>text) for eval_cer.py.
+With --name-from-id and an id|text file, each file is named <id>.wav instead,
+so it pairs with a human recording of the same sentence.
 """
 
 from __future__ import annotations
@@ -53,6 +55,8 @@ def main():
                     default=[lexicon_dir / "english_ur.tsv", lexicon_dir / "urdu_fix.tsv", lexicon_dir / "phonemes.tsv"])
     ap.add_argument("--no-lexicon", action="store_true")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--name-from-id", action="store_true",
+                    help="name each file after the id in an id|text line (default: 0001.wav, ...)")
     # Sampling noise; lower is cleaner but flatter. Defaults come from the voice config (0.667 / 0.8).
     ap.add_argument("--noise-scale", type=float, default=None)
     ap.add_argument("--noise-w", type=float, default=None)
@@ -66,12 +70,18 @@ def main():
             sys.exit("--config is required with a .ckpt model")
         model = export_checkpoint(model, args.config)
 
-    texts = list(args.text)
+    texts = [(None, t) for t in args.text]  # (id or None, text)
     if args.text_file:
-        for line in args.text_file.read_text(encoding="utf-8").splitlines():
-            line = line.split("|", 1)[-1].strip()
-            if line:
-                texts.append(line)
+        for line in args.text_file.read_text(encoding="utf-8-sig").splitlines():
+            sid, _, text = line.rpartition("|")
+            if text.strip():
+                texts.append((Path(sid.strip()).stem or None, text.strip()))
+    if args.name_from_id:
+        ids = [sid for sid, _ in texts]
+        if None in ids:
+            sys.exit("--name-from-id needs every line as id|text")
+        if len(set(ids)) != len(ids):
+            sys.exit("--name-from-id: duplicate ids in the text file")
     if not texts:
         sys.exit("No text given.")
 
@@ -84,9 +94,9 @@ def main():
 
     audio_seconds, started = 0.0, time.perf_counter()
     with open(args.out / "index.tsv", "w", encoding="utf-8", newline="\n") as index:
-        for i, text in enumerate(texts, start=1):
+        for i, (sid, text) in enumerate(texts, start=1):
             text = normalize(text, lexicon)
-            name = f"{i:04d}.wav"
+            name = f"{sid}.wav" if args.name_from_id else f"{i:04d}.wav"
             with wave.open(str(args.out / name), "wb") as wav_file:
                 voice.synthesize_wav(text, wav_file, syn_config=syn_config)
             with wave.open(str(args.out / name), "rb") as wav_file:
