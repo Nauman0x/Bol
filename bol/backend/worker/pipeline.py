@@ -19,7 +19,7 @@ from livekit.agents import stt as stt_base
 from livekit.agents import tts as tts_base
 from livekit.agents import vad as vad_base
 from livekit.agents.llm import LLM
-from livekit.plugins import fishaudio, groq, noise_cancellation, silero
+from livekit.plugins import fishaudio, groq, noise_cancellation, openai, silero
 
 from app.config import settings
 from app.interruption import adaptive_supported, resolve_interruption
@@ -293,6 +293,17 @@ def build_stt(config: dict) -> stt_base.STT:
 
 
 def build_llm(config: dict) -> LLM:
+    if settings.llm_base_url:
+        # Self-hosted OpenAI-compatible server (e.g. llama-server serving the
+        # fine-tuned Urdu Qwen). llama-server answers with whatever model it
+        # loaded, so the model id only labels the request and the metrics.
+        return openai.LLM(
+            model=resolve_llm_model(config),
+            base_url=settings.llm_base_url,
+            api_key=settings.llm_api_key or "local",
+            temperature=config.get("temperature", 0.7),
+            max_completion_tokens=200,
+        )
     # reasoning_effort="none" matters a lot here: the groq plugin only
     # auto-disables reasoning for the old "qwen/qwen3-32b" id, not the real
     # "qwen/qwen3.6-27b" one we use — without this the model "thinks" before
@@ -396,7 +407,7 @@ _PIPER_URDU_SCRIPT_NOTE = (
 
 def build_instructions(config: dict, streaming_tts: bool) -> str:
     preamble = _STREAMING_TTS_PREAMBLE if streaming_tts else _NON_STREAMING_TTS_PREAMBLE
-    if resolve_tts_provider(config) == "piper":
+    if resolve_tts_provider(config) == "piper" and settings.llm_output_script != "roman":
         preamble += _PIPER_URDU_SCRIPT_NOTE
     return preamble + config["system_prompt"]
 

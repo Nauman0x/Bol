@@ -80,6 +80,18 @@ class Settings(BaseSettings):
     # groq
     groq_api_key: str = ""
     llm_model: str = "qwen/qwen3.6-27b"
+    # Optional self-hosted LLM: any OpenAI-compatible server (llama.cpp's
+    # llama-server, vLLM), base URL with the /v1 suffix, e.g.
+    # http://localhost:8080/v1. When set, the worker sends LLM requests there
+    # instead of Groq (STT/TTS providers are unaffected).
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    # Script the LLM writes Urdu in when the Piper Urdu voices speak it. "urdu"
+    # (default): the prompt asks for Urdu script. "roman": the self-hosted
+    # Urdish fine-tune (urdu-llm lora-v2) was trained on Roman Urdu, so the
+    # Urdu-script note is dropped and the Piper server converts Roman Urdu to
+    # Urdu script itself (urdu-tts/lexicon/roman_ur*.tsv).
+    llm_output_script: str = "urdu"
 
     # fish audio — pay-as-you-go API, NOT the Plus subscription (2.8x more
     # expensive per minute). s2.1-pro-free is genuinely free but the window

@@ -4,6 +4,7 @@ from app.config import settings
 from worker.pipeline import (
     build_background_audio,
     build_instructions,
+    build_llm,
     build_noise_cancellation,
     build_stt,
     build_tts,
@@ -87,7 +88,33 @@ def test_build_tts_piper_without_url_raises_clear_error(monkeypatch):
         build_tts({**BASE_CONFIG, "tts_provider": "piper"})
 
 
-def test_build_instructions_piper_asks_for_urdu_script():
+def test_build_llm_defaults_to_groq(monkeypatch):
+    monkeypatch.setattr(settings, "groq_api_key", "gk_test")
+    monkeypatch.setattr(settings, "llm_base_url", "")
+    llm = build_llm(BASE_CONFIG)
+    assert type(llm).__module__.startswith("livekit.plugins.groq")
+
+
+def test_build_llm_self_hosted_base_url(monkeypatch):
+    monkeypatch.setattr(settings, "groq_api_key", "")
+    monkeypatch.setattr(settings, "llm_base_url", "http://localhost:8080/v1")
+    llm = build_llm({**BASE_CONFIG, "llm_model": "qwen25-c1"})
+    assert type(llm).__module__.startswith("livekit.plugins.openai")
+    assert llm.model == "qwen25-c1"
+    assert str(llm._client.base_url).startswith("http://localhost:8080/v1")
+
+
+def test_build_instructions_roman_llm_drops_urdu_script_note(monkeypatch):
+    # The Roman-Urdu fine-tune must not be told to write Urdu script: the Piper
+    # server converts its Roman Urdu instead.
+    monkeypatch.setattr(settings, "llm_output_script", "roman")
+    piper = build_instructions({**BASE_CONFIG, "tts_provider": "piper"}, streaming_tts=False)
+    assert "Urdu script" not in piper
+    assert piper.endswith(BASE_CONFIG["system_prompt"])
+
+
+def test_build_instructions_piper_asks_for_urdu_script(monkeypatch):
+    monkeypatch.setattr(settings, "llm_output_script", "urdu")  # independent of the local .env
     piper = build_instructions({**BASE_CONFIG, "tts_provider": "piper"}, streaming_tts=False)
     other = build_instructions({**BASE_CONFIG, "tts_provider": "fish"}, streaming_tts=True)
     assert "Urdu script" in piper and "Roman Urdu" in piper
