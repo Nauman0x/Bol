@@ -26,6 +26,11 @@ training everything garbled pronunciation.
 Piper's val_mel checkpoint only rewrites last.ckpt when val_mel improves, so a
 resume after a power cut could go back many epochs. A "latest" checkpoint is
 also written after every epoch.
+
+SNAPSHOT_EVERY (env var, epochs) additionally keeps a permanent checkpoint
+snap-epoch=N every that many epochs. On a small dataset the model can overfit and get
+worse after some epoch; Piper only keeps the best 5 by validation loss and the
+latest, so without snapshots there is nothing to compare or go back to.
 """
 
 import logging
@@ -71,6 +76,13 @@ signal.signal(signal.SIGINT, _on_sigint)
 piper_train._DEFAULT_CALLBACKS[:] = [
     cb for cb in piper_train._DEFAULT_CALLBACKS if getattr(cb, "monitor", None) != "val_mos"
 ] + [ModelCheckpoint(filename="latest", monitor=None, save_top_k=1, every_n_epochs=1)]
+
+_SNAPSHOT_EVERY = int(os.environ.get("SNAPSHOT_EVERY") or 0)
+if _SNAPSHOT_EVERY > 0:
+    piper_train._DEFAULT_CALLBACKS.append(
+        ModelCheckpoint(filename="snap-epoch={epoch}", auto_insert_metric_name=False, monitor=None,
+                        save_top_k=-1, every_n_epochs=_SNAPSHOT_EVERY)
+    )
 
 if __name__ == "__main__":
     try:

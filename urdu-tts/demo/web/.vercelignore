@@ -1,0 +1,5 @@
+# Local tooling, not part of the site.
+upload.mjs
+schema.sql
+.env*
+node_modules

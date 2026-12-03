@@ -15,7 +15,7 @@ set -euo pipefail
 
 MODE="${1:-}"
 if [ -f train.env ]; then
-    for var in DATA VOICE BATCH BASE_CKPT RUNS BACKUP_EVERY_MIN BACKUP_KEEP MAX_EPOCHS EXTRA_ARGS FREEZE; do
+    for var in DATA VOICE BATCH BASE_CKPT RUNS BACKUP_EVERY_MIN BACKUP_KEEP MAX_EPOCHS EXTRA_ARGS FREEZE SNAPSHOT_EVERY; do
         [ -n "${!var:-}" ] && continue
         value="$(sed -n "s/^$var=//p" train.env | tail -n 1)"
         [ -n "$value" ] && export "$var=$value"
@@ -34,6 +34,8 @@ MAX_EPOCHS="${MAX_EPOCHS:--1}"
 EXTRA_ARGS="${EXTRA_ARGS:-}"
 # Parameter prefixes to keep fixed, read by piper_train_fit.py, e.g. "model_g.enc_p,model_g.dp".
 export FREEZE="${FREEZE:-}"
+# Keep a permanent checkpoint every N epochs (read by piper_train_fit.py); 0 = off.
+export SNAPSHOT_EVERY="${SNAPSHOT_EVERY:-0}"
 
 [ -n "${VIRTUAL_ENV:-}" ] || source piper1-gpl/.venv/bin/activate
 

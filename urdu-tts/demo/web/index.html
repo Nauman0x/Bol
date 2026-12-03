@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOL Urdu TTS: voice comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1c1c1a; --muted: #6b6b66; --line: #e4e3de;
+    --accent: #0f766e; --accent-soft: #e6f4f2; --seen: #b45309; --seen-soft: #fdf1e3;
+    --good: #15803d; --bad: #b91c1c; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --panel: #1d1d1b; --ink: #ecebe6; --muted: #a09f98; --line: #2f2f2c;
+      --accent: #2dd4bf; --accent-soft: #123532; --seen: #fbbf24; --seen-soft: #3a2a10;
+      --good: #4ade80; --bad: #f87171; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 Inter, system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 19px; margin: 44px 0 6px; }
+  .lede { color: var(--muted); max-width: 780px; margin: 0 0 28px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 8px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 13px; }
+  .card dt { color: var(--muted); }
+  .card dd { margin: 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  th { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .best { font-weight: 700; color: var(--good); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; margin-left: 6px;
+           background: var(--seen-soft); color: var(--seen); vertical-align: 1px; }
+  .note { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 14px; }
+  .tab { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 99px; padding: 7px 14px;
+         font: inherit; font-size: 13.5px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #0b1f1d; } }
+  .urdu { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; text-align: right; font-size: 17px; line-height: 2.2; min-width: 260px; }
+  .play { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--bg);
+          color: var(--ink); border-radius: 8px; padding: 5px 10px 5px 8px; cursor: pointer; font: inherit; font-size: 12.5px;
+          font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .play:hover { border-color: var(--accent); }
+  .play.playing { background: var(--accent-soft); border-color: var(--accent); }
+  .play svg { width: 14px; height: 14px; fill: currentColor; }
+  .play.seen { box-shadow: inset 0 -2px 0 var(--seen); }
+  .cer-hi { color: var(--bad); }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .legend span { box-shadow: inset 0 -2px 0 var(--seen); padding: 0 3px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 18px; }
+  code { font-size: 12.5px; }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>BOL Urdu TTS: voice comparison</h1>
+  <p class="lede">Four Urdu voices speak the same sentences: the stock Piper voice with no fine-tuning, Piper fine-tuned on the
+    Rasa female and male speakers, and Bol-Esha-Voice (Esha's voice cloned from 10 seconds of her casual speech, the voice BOL uses). Each fine-tuned voice is heard on sentences from its own
+    training data (<b>seen</b>) and on sentences no voice was trained on (<b>unseen</b>). Unseen sentences show how a voice
+    will sound on new text in a real call.</p>
+
+  <div class="cards" id="cards"></div>
+
+  <h2>Clarity by sentence set</h2>
+  <p class="note" id="metric"></p>
+  <div class="panel"><table id="summary"></table></div>
+  <p class="legend">Mean CER per set, lower is clearer. <span class="badge">trained</span> marks the set a voice was trained on.</p>
+
+  <h2>Listen</h2>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <p class="note" id="setnote"></p>
+  <div class="panel"><table id="grid"></table></div>
+  <p class="legend">The number on each button is that clip's CER. <span>Underlined</span> clips are from the voice's own training sentences.</p>
+
+  <footer>
+    Machine-readable data: <a href="/api/samples"><code>/api/samples</code></a> (JSON: voices, sets, sentences, audio URLs, CER),
+    read from the database on each visit.
+    Rasa recordings and the Rasa voices' training data: <a href="https://huggingface.co/datasets/ai4bharat/Rasa">ai4bharat/Rasa</a>, CC BY 4.0.
+    Piper: GPL-3.0.
+    Non-commercial research demo. Esha's voice is published with her consent; her own recordings are not included.
+    <span id="generated"></span>
+  </footer>
+</main>
+<script>
+const COLORS = { stock: "#78716c", rasa_female: "#db2777", rasa_male: "#2563eb", bol_esha: "#0f766e",
+                 real_rasa_female: "#9d174d", real_rasa_male: "#1e40af" };
+const PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>';
+const STOP = '<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg>';
+const pct = x => x == null ? "–" : (100 * x).toFixed(1) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const player = new Audio();
+let current = null;
+
+function play(btn, url) {
+  if (current === btn) { player.pause(); reset(); return; }
+  reset();
+  current = btn; btn.classList.add("playing"); btn.querySelector("i").innerHTML = STOP;
+  player.src = url; player.play();
+}
+function reset() {
+  if (current) { current.classList.remove("playing"); current.querySelector("i").innerHTML = PLAY; }
+  current = null;
+}
+player.addEventListener("ended", reset);
+
+function render(data) {
+  document.getElementById("metric").textContent = data.metric;
+  document.getElementById("generated").textContent = "Samples served live from the database; last updated " + data.generated + ".";
+  const names = Object.fromEntries(data.voices.map(v => [v.id, v.name]));
+  Object.assign(names, data.real_voices);
+  const seenOf = Object.fromEntries(data.voices.map(v => [v.id, v.seen_set]));
+  Object.assign(seenOf, data.seen_sets || {});
+  Object.assign(COLORS, data.colors || {});
+  for (const id of Object.keys(names)) COLORS[id] = COLORS[id] || "#888";
+
+  document.getElementById("cards").innerHTML = data.voices.map(v => `
+    <div class="card"><h3><span class="dot" style="background:${COLORS[v.id]}"></span>${esc(v.name)}</h3>
+      <dl><dt>Base</dt><dd>${esc(v.base)}</dd><dt>Trained on</dt><dd>${esc(v.data)}</dd></dl></div>`).join("");
+
+  const rowsIds = [...data.voices.map(v => v.id), ...Object.keys(data.real_voices || {})];
+  const best = {};
+  for (const s of data.sets) {
+    const vals = data.voices.map(v => s.scores[v.id]?.mean).filter(x => x != null);
+    best[s.id] = Math.min(...vals);
+  }
+  let html = "<tr><th>Voice</th>" + data.sets.map(s => `<th>${esc(s.name.replace(" training sentences", ""))}</th>`).join("") + "</tr>";
+  for (const id of rowsIds) {
+    if (!data.sets.some(s => s.scores[id])) continue;
+    html += `<tr><td><span class="dot" style="display:inline-block;margin-right:8px;background:${COLORS[id]}"></span>${esc(names[id])}</td>`;
+    for (const s of data.sets) {
+      const sc = s.scores[id];
+      const isBest = sc && !id.startsWith("real") && sc.mean === best[s.id];
+      html += `<td class="num ${isBest ? "best" : ""}">${sc ? pct(sc.mean) : "–"}${seenOf[id] === s.id ? '<span class="badge">trained</span>' : ""}</td>`;
+    }
+    html += "</tr>";
+  }
+  document.getElementById("summary").innerHTML = html;
+
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = data.sets.map((s, i) =>
+    `<button class="tab" role="tab" data-i="${i}" aria-selected="${i === data.sets.length - 1}">${esc(s.name)}</button>`).join("");
+  tabs.onclick = e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    tabs.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t === b));
+    showSet(data.sets[+b.dataset.i]);
+  };
+
+  function showSet(s) {
+    reset(); player.pause();
+    document.getElementById("setnote").textContent = s.note;
+    const cols = [...data.voices.map(v => v.id), ...(s.real ? [s.real] : [])];
+    let g = "<tr><th style='text-align:right'>Sentence</th>" +
+      cols.map(c => `<th><span class="dot" style="display:inline-block;margin-right:6px;background:${COLORS[c]}"></span>${esc(names[c])}</th>`).join("") + "</tr>";
+    for (const row of s.sentences) {
+      g += `<tr><td class="urdu">${esc(row.text)}</td>`;
+      for (const c of cols) {
+        const url = row.audio[c];
+        const cer = row.cer[c];
+        g += "<td>" + (url ? `<button class="play ${seenOf[c] === s.id ? "seen" : ""}" data-url="${url}" aria-label="Play ${esc(names[c])}">
+              <i>${PLAY}</i><span class="${cer > .2 ? "cer-hi" : ""}">${pct(cer)}</span></button>` : "–") + "</td>";
+      }
+      g += "</tr>";
+    }
+    const grid = document.getElementById("grid");
+    grid.innerHTML = g;
+    grid.onclick = e => { const b = e.target.closest(".play"); if (b) play(b, b.dataset.url); };
+  }
+  showSet(data.sets[data.sets.length - 1]);
+}
+
+fetch("/api/samples").then(r => r.json()).then(render).catch(e => {
+  document.querySelector("main").insertAdjacentHTML("beforeend", `<p class="err">Could not load /api/samples: ${esc(e)}</p>`);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+# Hand-written Urdu spellings for words the fine-tuned Urdish LLM (urdu-llm lora-v2) says that roman_ur.tsv
+# (built from formal Roman-Urdu-Parl text) does not cover: spoken verb forms, greetings, brands, names and
+# English shop words, plus fixes where the corpus or english_ur.tsv gets a common Roman word wrong
+# (ye, hi, on, me). Covers 99.4% of word tokens in v2's training and test replies together with roman_ur.tsv
+# and english_ur.tsv. Loaded after roman_ur.tsv AND english_ur.tsv, so it wins over both. word<TAB>Urdu
+ye	یہ
+hi	ہی
+on	آن
+me	میں
+bata	بتا
+maazrat	معذرت
+assalam	السلام
+walaikum	وعلیکم
+karenge	کریں گے
+aunty	آنٹی
+denge	دیں گے
+jazzcash	جاز کیش
+complaints	کمپلینٹس
+degi	دے گی
+lagte	لگتے
+chahein	چاہیں
+ghante	گھنٹے
+jayega	جائے گا
+piece	پیس
+karke	کر کے
+pohncha	پہنچا
+banega	بنے گا
+doon	دوں
+easypaisa	ایزی پیسہ
+bhej	بھیج
+technician	ٹیکنیشن
+intezar	انتظار
+banenge	بنیں گے
+batayenge	بتائیں گے
+redmi	ریڈمی
+salon	سیلون
+exact	ایگزیکٹ
+ac	اے سی
+leti	لیتی
+repair	ریپیئر
+loon	لوں
+saturday	سنیچر
+leta	لیتا
+tuesday	منگل
+dafa	دفعہ
+wednesday	بدھ
+unstitched	اَن سِلا
+drink	ڈرنک
+large	لارج
+raita	رائتہ
+approval	اپروول
+e	ای
+helpline	ہیلپ لائن
+sakenge	سکیں گے
+approved	اپرووڈ
+centre	سینٹر
+digit	ڈیجٹ
+split	سپلٹ
+quote	کوٹ
+zinger	زنگر
+fajita	فجیتا
+bante	بنتے
+thursday	جمعرات
+biryani	بریانی
+poochh	پوچھ
+forward	فارورڈ
+printed	پرنٹڈ
+frock	فراک
+jayegi	جائے گی
+kurte	کرتے
+paperwork	پیپر ورک
+jayein	جائیں
+batayegi	بتائے گی
+tags	ٹیگز
+tecno	ٹیکنو
+bridal	برائیڈل
+lenge	لیں گے
+kitne	کتنے
+wash	واش
+karengi	کریں گی
+makeup	میک اپ
+tezraftar	تیز رفتار
+khule	کھلے
+mutton	مٹن
+dine	ڈائن
+ladies	لیڈیز
+defective	ڈیفیکٹو
+men's	مینز
+unused	اَن یوزڈ
+fabric	فیبرک
+infinix	انفینکس
+strips	سٹرپس
+bahria	بحریہ
+afternoon	آفٹر نون
+availability	دستیابی
+pepperoni	پیپرونی
+honge	ہوں گے
+baithte	بیٹھتے
+lipid	لپڈ
+kg	کلو
+batayega	بتائے گا
+likhwa	لکھوا
+aayein	آئیں
+lb	ایل بی
+faisalabad	فیصل آباد
+galaxy	گلیکسی
+vivo	ویوو
+ensure	اینشور
+ors	او آر ایس
+pharmacist	فارماسسٹ
+claims	کلیمز
+installation	انسٹالیشن
+diagnosis	تشخیص
+faaqa	فاقہ
+replacement	ریپلیسمنٹ
+decide	ڈیسائیڈ
+dopahar	دوپہر
+liter	لیٹر
+allergen	الرجن
+paise	پیسے
+suits	سوٹس
+shalwar	شلوار
+defect	ڈیفیکٹ
+announce	اناؤنس
+xl	ایکس ایل
+fitting	فٹنگ
+rates	ریٹس
+haircut	ہیئر کٹ
+phase	فیز
+approve	اپروو
+banegi	بنے گی
+peeche	پیچھے
+chhay	چھ
+mangwana	منگوانا
+chalte	چلتے
+saamne	سامنے
+kaunsa	کون سا
+raasta	راستہ
+ultrasound	الٹرا ساؤنڈ
+tests	ٹیسٹس
+dekhti	دیکھتی
+tempered	ٹیمپرڈ
+chahen	چاہیں
+panadol	پیناڈول
+mani	مینی
+pedi	پیڈی
+threading	تھریڈنگ
+batate	بتاتے
+wahin	وہیں
+pcb	پی سی بی
+distance	فاصلہ
+unhe	انہیں
+bhejne	بھیجنے
+year	سال
+karun	کروں
+ml	ایم ایل
+lagega	لگے گا
+kabab	کباب
+naraazgi	ناراضگی
+catering	کیٹرنگ
+consultation	کنسلٹیشن
+karwayen	کروائیں
+lagenge	لگیں گے
+kapre	کپڑے
+cod	سی او ڈی
+doongi	دوں گی
+whitening	وائٹننگ
+beautician	بیوٹیشن
+inverter	انورٹر
+refill	ری فل
+gyarah	گیارہ
+badalne	بدلنے
+milwa	ملوا
+slots	سلاٹس
+fasting	خالی پیٹ
+agle	اگلے
+bulk	بلک
+stitched	سِلا ہوا
+installments	قسطیں
+landmark	نشانی
+specs	سپیکس
+diaper	ڈائپر
+refundable	ریفنڈ ایبل
+patch	پیچ
+waxing	ویکسنگ
+pm	پی ایم
+purane	پرانے
+dekhenge	دیکھیں گے
+pichle	پچھلے
+milti	ملتی
+washing	واشنگ
+al	ال
+teeno	تینوں
+chahengi	چاہیں گی
+pakki	پکی
+hira	ہیرا
+gynaecologist	گائناکالوجسٹ
+sizes	سائزز
+bro	برو
+used	یوزڈ
+karungi	کروں گی
+reply	ریپلائی
+damage	ڈیمج
+waise	ویسے
+kahein	کہیں
+dengi	دیں گی
+depend	ڈیپینڈ
+root	روٹ
+gents	جینٹس
+weigh	وزن
+prescription	نسخہ
+samsung	سام سنگ
+glucometer	گلوکو میٹر
+possible	ممکن
+play	پلے
+cold	کولڈ
+paisay	پیسے
+andaze	اندازے
+bataunga	بتاؤں گا
+sunenge	سنیں گے
+usman	عثمان
+baithti	بیٹھتی
+lene	لینے
+batayein	بتائیں
+jayenge	جائیں گے
+aaram	آرام
+chalega	چلے گا
+milega	ملے گا
+sachet	ساشے
+eyebrows	آئی بروز
+arms	آرمز
+reception	ریسپشن
+glow	گلو
+regular	ریگولر
+aaiye	آئیے
+damaged	ڈیمجڈ
+mauqe	موقع
+pada	پڑا
+bethte	بیٹھتے
+madina	مدینہ
+bp	بی پی
+dekhein	دیکھیں
+serve	سرو
+rehnumai	رہنمائی
+batayen	بتائیں
+nashte	ناشتے
+township	ٹاؤن شپ
+insulin	انسولین
+nearest	قریبی
+faraz	فراز
+listed	لسٹڈ
+bula	بلا
+results	رزلٹس
+bhejiye	بھیجیے
+adeel	عدیل
+nazdeeki	نزدیکی
+milayein	ملائیں
+parson	پرسوں
+milegi	ملے گی
+inbox	ان باکس
+jaise	جیسے
+poochiye	پوچھیے
+bhejte	بھیجتے
+aayegi	آئے گی
+libas	لباس
+rahegi	رہے گی
+non	نان
+rakhte	رکھتے
+lagata	لگاتا
+khareedte	خریدتے
+bechte	بیچتے
+majood	موجود
+badalte	بدلتے
+gulberg	گلبرگ
+liquid	لیکوئڈ
+gaming	گیمنگ
+pcs	پیس
+dabba	ڈبہ
+civic	سوک
+keratin	کیراٹن
+kaunsi	کون سی
+karwani	کروانی
+lagane	لگانے
+itne	اتنے
+packing	پیکنگ
+sakega	سکے گا
+juda	جدا
+nazimabad	ناظم آباد
+discuss	ڈسکس
+gulistan	گلستان
+jauhar	جوہر
+samajhta	سمجھتا
+bade	بڑے
+sasti	سستی
+the	دی
+fasla	فاصلہ
+directions	راستہ
+advice	مشورہ
+cancellation	کینسلیشن
+bete	بیٹے
+gynae	گائنی
+bane	بنے
+stitching	سلائی
+gift	گفٹ
+wrap	ریپ
+legi	لے گی
+asaani	آسانی
+male	میل
+customers	کسٹمرز
+ayesha	عائشہ
+extensions	ایکسٹینشنز
+dikhayein	دکھائیں
+tol	تول
+zimme	ذمے
+documents	ڈاکیومنٹس
+coolfix	کول فکس
+floor	فلور
+litre	لیٹر
+emporium	ایمپوریم
+dunga	دوں گا
+expo	ایکسپو
+pcr	پی سی آر
+dikhana	دکھانا
+kaunse	کون سے
+frocks	فراکس
+baithne	بیٹھنے
+quantity	مقدار
