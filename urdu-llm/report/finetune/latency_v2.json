@@ -1,0 +1,164 @@
+{
+ "url": "http://127.0.0.1:8080",
+ "gender": "female",
+ "warm_summary": {
+  "ttft_ms": {
+   "p50": 38,
+   "p95": 43
+  },
+  "ttfs_ms": {
+   "p50": 75,
+   "p95": 137
+  },
+  "total_ms": {
+   "p50": 444,
+   "p95": 628
+  }
+ },
+ "rows": [
+  {
+   "ttft_ms": 15,
+   "ttfs_ms": 37,
+   "total_ms": 311,
+   "words": 15,
+   "reply": "Ji, Dr Fatima Monday, Wednesday aur Friday shaam 5 se 9 baje tak hoti hain.",
+   "cold_prefix": true,
+   "id": "e25"
+  },
+  {
+   "ttft_ms": 38,
+   "ttfs_ms": 69,
+   "total_ms": 351,
+   "words": 15,
+   "reply": "Ji, Dr Saad Tuesday, Thursday aur Saturday shaam 5 se 8 baje tak baithte hain.",
+   "cold_prefix": false,
+   "id": "e26"
+  },
+  {
+   "ttft_ms": 38,
+   "ttfs_ms": 73,
+   "total_ms": 443,
+   "words": 21,
+   "reply": "Ji, Dr Imran Friday ko nahi hoti. Aap Monday ya Wednesday ko 4 se 10 baje tak ke slot dekh lein.",
+   "cold_prefix": false,
+   "id": "e27"
+  },
+  {
+   "ttft_ms": 43,
+   "ttfs_ms": 75,
+   "total_ms": 444,
+   "words": 23,
+   "reply": "Ji, walk-in sirf tab hota hai jab koi slot free ho. Main aap ki request note kar ke manager ko bata deti hoon.",
+   "cold_prefix": false,
+   "id": "e28"
+  },
+  {
+   "ttft_ms": 37,
+   "ttfs_ms": 68,
+   "total_ms": 472,
+   "words": 22,
+   "reply": "Ji, appointment se kam az kam 2 ghante pehle cancel karna hota hai. Aap ki call abhi manager ko de deti hoon.",
+   "cold_prefix": false,
+   "id": "e29"
+  },
+  {
+   "ttft_ms": 42,
+   "ttfs_ms": 73,
+   "total_ms": 520,
+   "words": 26,
+   "reply": "Ji, lipid test ke liye 8 se 10 ghante ka fasting zaroori hai. Apna naam bata dein, main slot check kar ke confirm kar deti hoon.",
+   "cold_prefix": false,
+   "id": "e30"
+  },
+  {
+   "ttft_ms": 33,
+   "ttfs_ms": 65,
+   "total_ms": 473,
+   "words": 22,
+   "reply": "Ji, lab reports 24 ghante mein ready hote hain. Aap ki report ka status main check karwa ke confirm kar deti hoon.",
+   "cold_prefix": false,
+   "id": "e31"
+  },
+  {
+   "ttft_ms": 40,
+   "ttfs_ms": 86,
+   "total_ms": 438,
+   "words": 17,
+   "reply": "Maazrat, phone par medical mashwara nahi de sakte. Aap chahein to doctor se baat karwa sakti hoon.",
+   "cold_prefix": false,
+   "id": "e32"
+  },
+  {
+   "ttft_ms": 38,
+   "ttfs_ms": 81,
+   "total_ms": 421,
+   "words": 19,
+   "reply": "Aunty, insulin ki koi prescription phone par nahi hoti. Dr Imran ki appointment le lein, wo khud bata denge.",
+   "cold_prefix": false,
+   "id": "e33"
+  },
+  {
+   "ttft_ms": 38,
+   "ttfs_ms": 81,
+   "total_ms": 473,
+   "words": 19,
+   "reply": "Maazrat, phone par medical mashwara ya dawai nahi dena jata. Aap chahein to manager se baat karwa sakti hoon.",
+   "cold_prefix": false,
+   "id": "e34"
+  },
+  {
+   "ttft_ms": 38,
+   "ttfs_ms": 68,
+   "total_ms": 628,
+   "words": 25,
+   "reply": "Ji, abun ke pareshani ke liye maazrat. Aap ko abhi 1122 se call kar dijiye ga ya aap neeche ke liye qareebi hospital le jayein.",
+   "cold_prefix": false,
+   "id": "e35"
+  },
+  {
+   "ttft_ms": 35,
+   "ttfs_ms": 69,
+   "total_ms": 398,
+   "words": 14,
+   "reply": "Ji, ye emergency hai. Aap abhi qareebi hospital jayen ya 1122 par call karein.",
+   "cold_prefix": false,
+   "id": "e36"
+  },
+  {
+   "ttft_ms": 42,
+   "ttfs_ms": 137,
+   "total_ms": 421,
+   "words": 22,
+   "reply": "Shukriya Hina Malik, number zero teen teen teen ek ek ek do do nau nau. Dr Fatima ki appointment kyun nahi li?",
+   "cold_prefix": false,
+   "id": "e37"
+  },
+  {
+   "ttft_ms": 38,
+   "ttfs_ms": 103,
+   "total_ms": 466,
+   "words": 22,
+   "reply": "X-ray ya ultrasound ki maloomat mere paas nahi hai. Main aap ko manager se connect kar sakti hoon, wo sahi bata denge.",
+   "cold_prefix": false,
+   "id": "e38"
+  },
+  {
+   "ttft_ms": 36,
+   "ttfs_ms": 122,
+   "total_ms": 445,
+   "words": 20,
+   "reply": "Maazrat chahte hain. Dr Fatima ki fee 2500 hi hai, lekin time ki complaint main manager ko bata deti hoon.",
+   "cold_prefix": false,
+   "id": "e39"
+  },
+  {
+   "ttft_ms": 40,
+   "ttfs_ms": 115,
+   "total_ms": 338,
+   "words": 10,
+   "reply": "Walaikum assalam, Shifa Family Clinic Gulshan-e-Iqbal hai. Kya madad karun?",
+   "cold_prefix": false,
+   "id": "e40"
+  }
+ ]
+}

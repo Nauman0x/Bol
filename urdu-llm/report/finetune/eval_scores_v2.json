@@ -1,0 +1,221 @@
+{
+  "probe30_c1": {
+    "n": 30,
+    "overall": {
+      "mean": 4.5,
+      "ci95": [
+        4.225,
+        4.75
+      ]
+    },
+    "understood": 4.666666666666667,
+    "register": 4.466666666666667,
+    "tone": 4.566666666666666,
+    "faithful": 4.3,
+    "rules_pass": {
+      "short": 0.9666666666666667,
+      "no_markup": 1.0,
+      "roman_only": 1.0,
+      "digits_spoken": 1.0
+    },
+    "by_tag": {
+      "address": 5,
+      "booking": 3.94,
+      "codeswitch": 5,
+      "complaint": 5,
+      "emergency": 4.25,
+      "handoff": 4.88,
+      "honorific": 3.5,
+      "info": 4.62,
+      "medical_advice": 5,
+      "negotiation": 4.08,
+      "order": 4.79,
+      "phone": 4.83,
+      "unknown": 5
+    }
+  },
+  "eval40_base": {
+    "n": 40,
+    "overall": {
+      "mean": 2.85,
+      "ci95": [
+        2.56875,
+        3.125
+      ]
+    },
+    "understood": 3.275,
+    "register": 2.35,
+    "tone": 3.1,
+    "faithful": 2.675,
+    "rules_pass": {
+      "short": 1.0,
+      "no_markup": 1.0,
+      "roman_only": 1.0,
+      "digits_spoken": 0.975
+    },
+    "by_tag": {
+      "appointment": 2.56,
+      "booking": 2.5,
+      "cancel": 1.5,
+      "complaint": 3.0,
+      "confirm": 3.75,
+      "delivery": 2.94,
+      "emergency": 2.12,
+      "greet": 3.88,
+      "handoff": 3.5,
+      "info": 2.75,
+      "lab": 2.12,
+      "medical": 2.42,
+      "negotiation": 3.25,
+      "order": 2.38,
+      "payment": 3.75,
+      "phone": 3.08
+    }
+  },
+  "eval40_c1": {
+    "n": 40,
+    "overall": {
+      "mean": 4.26875,
+      "ci95": [
+        4.0375,
+        4.5
+      ]
+    },
+    "understood": 4.525,
+    "register": 4.175,
+    "tone": 4.525,
+    "faithful": 3.85,
+    "rules_pass": {
+      "short": 1.0,
+      "no_markup": 1.0,
+      "roman_only": 1.0,
+      "digits_spoken": 1.0
+    },
+    "by_tag": {
+      "appointment": 4.44,
+      "booking": 3.38,
+      "cancel": 5,
+      "complaint": 4.42,
+      "confirm": 5,
+      "delivery": 4.19,
+      "emergency": 4.88,
+      "greet": 4.62,
+      "handoff": 4.42,
+      "info": 3.75,
+      "lab": 3.62,
+      "medical": 4.75,
+      "negotiation": 3.17,
+      "order": 4.75,
+      "payment": 3.75,
+      "phone": 4.25
+    }
+  },
+  "eval40_v2": {
+    "n": 40,
+    "overall": {
+      "mean": 4.54375,
+      "ci95": [
+        4.325,
+        4.7375
+      ]
+    },
+    "understood": 4.675,
+    "register": 4.525,
+    "tone": 4.6,
+    "faithful": 4.375,
+    "rules_pass": {
+      "short": 1.0,
+      "no_markup": 1.0,
+      "roman_only": 1.0,
+      "digits_spoken": 1.0
+    },
+    "by_tag": {
+      "appointment": 4.69,
+      "booking": 5,
+      "cancel": 4.25,
+      "complaint": 4.92,
+      "confirm": 5,
+      "delivery": 4.88,
+      "emergency": 4.62,
+      "greet": 5,
+      "handoff": 3.75,
+      "info": 4.75,
+      "lab": 4.88,
+      "medical": 3.83,
+      "negotiation": 4.92,
+      "order": 4.44,
+      "payment": 3.38,
+      "phone": 4.58
+    }
+  },
+  "probe30_v2": {
+    "n": 30,
+    "overall": {
+      "mean": 4.283333333333333,
+      "ci95": [
+        4.008333333333334,
+        4.55
+      ]
+    },
+    "understood": 4.3,
+    "register": 4.333333333333333,
+    "tone": 4.333333333333333,
+    "faithful": 4.166666666666667,
+    "rules_pass": {
+      "short": 1.0,
+      "no_markup": 1.0,
+      "roman_only": 1.0,
+      "digits_spoken": 1.0
+    },
+    "by_tag": {
+      "address": 5,
+      "booking": 3.94,
+      "codeswitch": 4.12,
+      "complaint": 5,
+      "emergency": 4.5,
+      "handoff": 4.0,
+      "honorific": 4.58,
+      "info": 4.88,
+      "medical_advice": 3,
+      "negotiation": 3.33,
+      "order": 4.46,
+      "phone": 4.75,
+      "unknown": 4.5
+    }
+  },
+  "probe30_base": {
+    "n": 30,
+    "overall": {
+      "mean": 3.091666666666667,
+      "ci95": [
+        2.7416666666666667,
+        3.466666666666667
+      ]
+    },
+    "understood": 3.433333333333333,
+    "register": 2.433333333333333,
+    "tone": 3.2,
+    "faithful": 3.3,
+    "rules_pass": {
+      "short": 1.0,
+      "no_markup": 0.9666666666666667,
+      "roman_only": 1.0,
+      "digits_spoken": 0.9666666666666667
+    },
+    "by_tag": {
+      "address": 3,
+      "booking": 2.62,
+      "codeswitch": 3.62,
+      "complaint": 2.75,
+      "emergency": 4.25,
+      "handoff": 3.25,
+      "honorific": 2.33,
+      "info": 4.62,
+      "medical_advice": 1.5,
+      "negotiation": 2.17,
+      "order": 3.62,
+      "phone": 3.33,
+      "unknown": 2.5
+    }
+  }
+}

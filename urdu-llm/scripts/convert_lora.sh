@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Convert models/lora-c1 (PEFT) to a GGUF LoRA for llama-server --lora. Run in WSL after scripts/fetch_conv.sh.
+# Convert models/lora-<name> (PEFT) to a GGUF LoRA for llama-server --lora. Run in WSL after scripts/fetch_conv.sh.
+# Usage: bash scripts/convert_lora.sh [name]   (default c1)
 set -e
+N=${1:-c1}
 cd ~/urdu-llm
 C=llama.cpp/conv
 # config-only base so the converter does not read the bnb weights
@@ -12,5 +14,5 @@ p = "models/qwen25-cfg/config.json"; c = json.load(open(p)); c.pop("quantization
 PY
 source .venv-train/bin/activate
 export PYTHONPATH=$C/gguf-py:$C
-python $C/convert_lora_to_gguf.py --base models/qwen25-cfg --outtype f16 --outfile models/lora-c1/lora-c1-f16.gguf models/lora-c1
-ls -la models/lora-c1
+python $C/convert_lora_to_gguf.py --base models/qwen25-cfg --outtype f16 --outfile models/lora-$N/lora-$N-f16.gguf models/lora-$N
+ls -la models/lora-$N

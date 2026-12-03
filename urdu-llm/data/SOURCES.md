@@ -40,6 +40,14 @@ Downloads over this connection run at ~2 MB/s, so the bake-off compares one comm
 
 These are **bake-off material, not the frozen eval set**. `data/eval/` is created in Phase 3 and is never trained on.
 
+## Real customer phrasing (style seeds), added 2026-12-02
+
+| File | Tag | Origin | Status |
+|---|---|---|---|
+| `data/real/customer_seeds.jsonl` (340 lines) | `real_public:inferencelab` | [Inferencelab/RomanUrdu-NLP-Sentiment-Corpus](https://huggingface.co/datasets/Inferencelab/RomanUrdu-NLP-Sentiment-Corpus), 134,053 Roman Urdu messages "collected from chats and social media", sha256 `e7cb2ff9…efbb` (raw CSV kept outside git in WSL `~/data/romanurdu/`). Filtered by `scripts/mine_corpus.py` (1,289 keyword hits), then each line labelled customer/not-customer in-session by Claude (340 kept: reviews, complaints, price/size/delivery questions). | Card licence **Apache-2.0** (commercial use with attribution; cite `doi:10.57967/hf/7931`). The same card also says "intended for research and educational purposes only" and the upstream platforms of the scraped text are not named: treat commercial use as **unresolved**. Used only as caller-style references in generation briefs, never as agent replies. |
+| `data/gen/businesses.json` | `synthetic` | 10 invented businesses (8 train, 2 held-out test types: academy, bakery) | Invented; no real business data |
+| `data/sft/train_v2.jsonl` | `synthetic` | Multi-turn dialogues written in-session by Claude (`scripts/gen_dialogues.py`), caller turns style-anchored on the seeds above (`seed_ids` per row) | Script-validated; **native-speaker review pending** |
+
 ## Not yet assessed (Phase 2)
 
-Nexdata Urdu telephone speech sample, `mwz/UrduAssistant`, Alif Urdu-Instruct, Urdu Alpaca Filtered, Dolly Urdu, Roman-Urdu sentiment corpora: **none opened or licence-checked.** No real partner business confirmed.
+Nexdata Urdu telephone speech sample, `mwz/UrduAssistant`, Alif Urdu-Instruct, Urdu Alpaca Filtered, Dolly Urdu, other Roman-Urdu sentiment corpora (UCI, ERUPD): **none opened or licence-checked.** No real partner business confirmed.
