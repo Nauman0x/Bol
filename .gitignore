@@ -6,3 +6,6 @@ bol/deploy/minio/data/
 
 # Unreviewed: may hold storage credentials
 bol/deploy/minio/s3-config.json
+
+# Python caches
+__pycache__/
