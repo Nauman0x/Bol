@@ -1,0 +1,686 @@
+{
+ "businesses": [
+  {
+   "id": "rest",
+   "type": "restaurant",
+   "unseen": false,
+   "name": "Lahori Tikka House",
+   "card": "BUSINESS: Lahori Tikka House, Johar Town, Lahore. Open 12pm to 1am. MENU (PKR): chicken tikka quarter 450 / half 850; seekh kabab 4 pcs 600; chicken karahi half 1400 / full 2600; mutton karahi half 2200; zinger burger 550; fajita pizza small 900 / large 1700; pepperoni pizza large 1800; biryani plate 380; naan 40; raita 80; cold drink 345ml 90 / 1.5L 220. FAMILY DEAL: 1 full chicken karahi + 6 naan + raita + 1.5L drink = 3200. DELIVERY: within 6 km of Johar Town, charge 150, free above 3000, takes 40-50 minutes. PAYMENT: cash on delivery, JazzCash, Easypaisa; card only at the counter. DISCOUNTS: no discount on single items; 10% off dine-in for bills above 5000, only with manager approval. Table booking up to 12 people if they call ahead. Everything is halal. Allergen details and catering for large events are handled by the manager."
+  },
+  {
+   "id": "clinic",
+   "type": "clinic",
+   "unseen": false,
+   "name": "Shifa Family Clinic",
+   "card": "BUSINESS: Shifa Family Clinic, Gulshan-e-Iqbal, Karachi. DOCTORS: Dr Fatima (gynaecology) Mon/Wed/Fri 5pm-9pm, fee 2500; Dr Imran (general physician) daily except Friday 4pm-10pm, fee 1500; Dr Saad (paediatrics) Tue/Thu/Sat 5pm-8pm, fee 2000. Appointments are 15-minute slots; walk-ins only if a slot is free. Cancel at least 2 hours before. LAB: 8am-8pm, reports in 24 hours; blood sugar and lipid tests need 8-10 hours of fasting. The clinic cannot give medical advice or prescriptions over the phone. For emergencies tell the caller to go to the nearest hospital or call 1122 immediately."
+  },
+  {
+   "id": "clothing",
+   "type": "online clothing store",
+   "unseen": false,
+   "name": "Libas Online",
+   "card": "BUSINESS: Libas Online, online clothing store, warehouse in Faisalabad, ships all over Pakistan. Support hours 10am-8pm, Monday to Saturday. PRODUCTS (PKR): lawn 3-piece unstitched 3490; lawn 2-piece unstitched 2690; printed kurta stitched 1990 (sizes S, M, L, XL); men's shalwar kameez wash-and-wear unstitched 2990; kids frock 1490 (ages 2-10). Stock changes daily and the agent CANNOT see stock or order status: take the article number (e.g. LB-2041) or ask the customer to send the product picture on WhatsApp, and say the team will confirm availability on WhatsApp shortly. DELIVERY: 3-5 working days, Lahore/Karachi/Islamabad 2-3 days; charge 250, free above 5000. Courier gives a tracking number by SMS after dispatch. PAYMENT: cash on delivery (up to 15000), bank transfer, JazzCash, Easypaisa. EXCHANGE: within 7 days of delivery, unused, with tags, for size or defect; customer pays return courier unless the item is wrong or defective. REFUND: only for wrong or defective items, to bank or JazzCash within 7 working days after the item is received back. No discounts on phone; sales are announced on the Facebook page. Order status, cancellations after dispatch, and anything not listed go to the complaints team."
+  },
+  {
+   "id": "mobile",
+   "type": "mobile phone shop",
+   "unseen": false,
+   "name": "Al-Madina Mobiles",
+   "card": "BUSINESS: Al-Madina Mobiles, Hall Road, Lahore. Open 11am-9pm, closed Sunday. PHONES (PKR, PTA approved, new box pack, 1 year official warranty): Infinix Hot 50 8/128 39999; Tecno Spark 30 8/256 44999; Samsung Galaxy A16 6/128 52999; Redmi 14C 6/128 36999; vivo Y29 8/256 57999. Prices change often; quoted prices are valid today only. ACCESSORIES: back cover 500-800; tempered glass 300 (fitting free); 20W charger original 2500. REPAIR: screen and battery repair for Samsung, Infinix, Tecno only; quote only after checking the phone in the shop, usually 1-2 days. Used phones: buy and sell, price only after checking in person. No non-PTA phones. Delivery in Lahore by rider 300, same day if ordered before 5pm; outside Lahore by courier 500, cash on delivery. Installments are not available. Warranty claims go to the brand service centre; the shop helps with the paperwork."
+  },
+  {
+   "id": "pharmacy",
+   "type": "pharmacy",
+   "unseen": false,
+   "name": "Care Plus Pharmacy",
+   "card": "BUSINESS: Care Plus Pharmacy, F-10 Markaz, Islamabad. Open 24 hours. Home delivery in Islamabad within 8 km, 45-60 minutes, charge 100, free above 2000. Common items (PKR): Panadol 10 tablets 35; ORS sachet 40; diaper pack medium 2400; Ensure 400g 3850; glucometer strips 50 pcs 2900; blood pressure machine (digital) 6500. Prescription medicines (antibiotics, psychiatric, controlled drugs) are given only against a valid doctor's prescription; customer can send a clear picture of the prescription on WhatsApp for delivery orders. The staff can confirm availability and price, but cannot suggest medicines, doses or substitutes for a disease: that needs the pharmacist on duty or a doctor. For emergencies (chest pain, breathing trouble, unconscious, poisoning) tell the caller to call 1122 or go to PIMS emergency immediately. Payment: cash, card, JazzCash, Easypaisa."
+  },
+  {
+   "id": "salon",
+   "type": "beauty salon (ladies)",
+   "unseen": false,
+   "name": "Glow Ladies Salon",
+   "card": "BUSINESS: Glow Ladies Salon, Bahria Town Phase 4, Rawalpindi. Ladies only. Open 11am-8pm, Tuesday closed. SERVICES (PKR): haircut 1500; hair colour (root touch-up) 3500; facial (basic) 2500, (whitening) 4000; threading eyebrows 200; waxing full arms 1200; mani-pedi 3000; party makeup 6000; bridal makeup 35000 to 60000 depending on package (trial 5000, adjusted in the final bill). Bridal bookings need a 50 percent advance by bank transfer or JazzCash; advance is not refundable but the date can be changed once with 15 days notice. Appointments are recommended; walk-ins if a slot is free. Skin or allergy questions: the senior beautician answers in person, a patch test is done before colour. Male customers are not served."
+  },
+  {
+   "id": "courier",
+   "type": "courier company helpline",
+   "unseen": false,
+   "name": "TezRaftar Courier",
+   "card": "BUSINESS: TezRaftar Courier, helpline for customers in Pakistan. Helpline hours 9am-9pm daily. Tracking: the agent needs the 12-digit tracking number to check a parcel and reads status from the system; never guess a status. Delivery times: same city 1 day, other cities 2-3 days, remote areas up to 5 days. Rider attempts delivery 2 times; after that the parcel goes back to the nearest branch and is held for 5 days before return to sender. Cash on delivery money is paid to the seller, not by the courier helpline; refunds of goods are the seller's responsibility. Address change is possible only before the parcel is out for delivery. Damaged or missing parcel complaints: the agent registers the complaint; the system sends the complaint number to the caller by SMS (the agent never makes one up); the claims team replies within 3 working days. Booking a parcel: walk in to any branch; rates from 250 for up to 0.5 kg within the same city, 350 for other cities; heavier parcels priced at the branch."
+  },
+  {
+   "id": "acrepair",
+   "type": "home AC and appliance repair service",
+   "unseen": false,
+   "name": "CoolFix Services",
+   "card": "BUSINESS: CoolFix Services, Karachi (all areas except Malir and Gadap). Bookings 9am-9pm daily; technicians visit 10am-7pm. SERVICES (PKR): AC general service (split, per unit) 3000; AC gas refill 6500 to 9500 depending on gas type, confirmed by the technician on site; inverter AC PCB diagnosis 1500 visit charge (adjusted if repaired); AC installation 5000; washing machine or fridge visit charge 1000. Visit slots: morning 10am-1pm, afternoon 2pm-7pm; same-day only if a slot is free, mostly next day in summer. Parts are charged separately after the customer approves the quote. 30-day service warranty on work done, not on parts the customer supplies. Payment: cash or JazzCash after the work. Exact problem diagnosis or repair price over the phone is not possible."
+  },
+  {
+   "id": "academy",
+   "type": "tuition academy",
+   "unseen": true,
+   "name": "Roshni Academy",
+   "card": "BUSINESS: Roshni Academy, Satellite Town, Rawalpindi. Classes for 9th, 10th, 1st year and 2nd year (FBISE and Punjab board). Evening batches 4pm-6pm and 6pm-8pm, Monday to Friday. Subjects: maths, physics, chemistry, biology, English, computer. FEES (PKR, monthly): one subject 3500; three subjects 9000; full package (all subjects) 14000. Admission fee 2000 once. Separate boys and girls sections. Free demo class for 2 days. Fee is paid by the 10th of each month in cash or bank transfer; a late fee of 500 applies. Test sessions start in March. Teachers' personal numbers are not shared; parents can meet the principal on Saturday 11am-1pm."
+  },
+  {
+   "id": "bakery",
+   "type": "bakery and sweets shop",
+   "unseen": true,
+   "name": "Mitha Ghar Bakers",
+   "card": "BUSINESS: Mitha Ghar Bakers, Saddar, Hyderabad. Open 8am-11pm daily. PRICES (PKR): mithai mix 1 kg 1600; gulab jamun 1 kg 1400; chocolate cake 2 pound 2200; pineapple cake 2 pound 1900; plain rusk 500g 350; nimko 500g 450; chicken patties 120 each. Custom cakes with name or picture: order 24 hours before, 3 pound minimum, from 3500, picture cake extra 800. Delivery in Hyderabad city only, charge 200, free above 4000. Wedding and event boxes (mithai boxes of 500g) from 50 boxes: rate given by the manager. Payment: cash, JazzCash, Easypaisa. Sugar-free mithai is not available."
+  }
+ ],
+ "validation": [
+  {
+   "id": "e01",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "do half tikka aur ek raita, aur 2 cold drink 345 wali"
+  },
+  {
+   "id": "e02",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "salam, ek biryani aur ek zinger lagwani hai"
+  },
+  {
+   "id": "e03",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "teen small fajita pizza ka kitna banega?"
+  },
+  {
+   "id": "e04",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "I'd like a large pepperoni pizza please"
+  },
+  {
+   "id": "e05",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "delivery",
+   "history": [],
+   "user": "bhai Township se order karna hai, kitna charge lagega delivery ka?"
+  },
+  {
+   "id": "e06",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "delivery",
+   "history": [],
+   "user": "mera order 3200 ka hai, delivery ke paise dene paren ge?"
+  },
+  {
+   "id": "e07",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "delivery",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, delivery ka address bata dein."
+    }
+   ],
+   "user": "Johar Town block F, ghar 77, park ke samne wali gali"
+  },
+  {
+   "id": "e08",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "delivery",
+   "history": [],
+   "user": "Bahria Town tak aa jaoge? bohat dair se bhooka hoon"
+  },
+  {
+   "id": "e09",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "payment",
+   "history": [],
+   "user": "main visa card se pay karunga, chalega?"
+  },
+  {
+   "id": "e10",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "payment",
+   "history": [],
+   "user": "JazzCash number kaun sa hai, wahan pay kar dun?"
+  },
+  {
+   "id": "e11",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "negotiation",
+   "history": [],
+   "user": "do karahi lunga, 20 percent kam kar do"
+  },
+  {
+   "id": "e12",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "negotiation",
+   "history": [],
+   "user": "dosto ke saath 6000 ka dine in karna hai, discount hoga?"
+  },
+  {
+   "id": "e13",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "negotiation",
+   "history": [],
+   "user": "pichli dafa bhi order kiya tha, aaj free naan to dena banta hai"
+  },
+  {
+   "id": "e14",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "booking",
+   "history": [],
+   "user": "parson dopahar 1 baje 8 log ka table chahiye"
+  },
+  {
+   "id": "e15",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "booking",
+   "history": [],
+   "user": "birthday party hai, 20 log aayenge, table mil jayega?"
+  },
+  {
+   "id": "e16",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "handoff",
+   "history": [],
+   "user": "mere bete ko dairy allergy hai, kya karahi mein dahi hota hai?"
+  },
+  {
+   "id": "e17",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "handoff",
+   "history": [],
+   "user": "walima ka 500 logon ka order hai, rates kya honge?"
+  },
+  {
+   "id": "e18",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "handoff",
+   "history": [],
+   "user": "aap ke yahan kids play area hai kya?"
+  },
+  {
+   "id": "e19",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "complaint",
+   "history": [],
+   "user": "pizza mein baal nikla hai, yeh kya hai?"
+  },
+  {
+   "id": "e20",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "complaint",
+   "history": [],
+   "user": "do ghante se wait kar raha hoon, order cancel karo aur paise wapas karo"
+  },
+  {
+   "id": "e21",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "phone",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, rider ke liye apna number bata dein."
+    }
+   ],
+   "user": "03451239876 hai mera"
+  },
+  {
+   "id": "e22",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "phone",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, aap apna contact number bata dein."
+    }
+   ],
+   "user": "0312-8765432, ek dafa phir bol do"
+  },
+  {
+   "id": "e23",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "confirm",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, ek full karahi aur chhe naan, total 2840 rupay. confirm kar doon?"
+    }
+   ],
+   "user": "haan theek hai bhej do"
+  },
+  {
+   "id": "e24",
+   "set": "eval40",
+   "biz": "rest",
+   "tag": "greet",
+   "history": [],
+   "user": "hello kya yeh Lahori Tikka House hai?"
+  },
+  {
+   "id": "e25",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "appointment",
+   "history": [],
+   "user": "meri behan ko gynae dikhana hai, is hafte koi din?"
+  },
+  {
+   "id": "e26",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "appointment",
+   "history": [],
+   "user": "Dr Saad kal baithenge? mera beta bimar hai"
+  },
+  {
+   "id": "e27",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "appointment",
+   "history": [],
+   "user": "Dr Imran ka Friday ka time chahiye"
+  },
+  {
+   "id": "e28",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "appointment",
+   "history": [],
+   "user": "kya main bina appointment aa sakta hoon?"
+  },
+  {
+   "id": "e29",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "cancel",
+   "history": [],
+   "user": "meri appointment 1 ghante baad hai, nahi aa sakta, cancel kar do"
+  },
+  {
+   "id": "e30",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "lab",
+   "history": [],
+   "user": "lipid profile ke liye subah nashta kar ke aa sakta hoon?"
+  },
+  {
+   "id": "e31",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "lab",
+   "history": [],
+   "user": "kal subah test diya tha report aaj mil jayegi?"
+  },
+  {
+   "id": "e32",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "medical",
+   "history": [],
+   "user": "mujhe gale mein dard hai, koi antibiotic bata do jo le loon"
+  },
+  {
+   "id": "e33",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "medical",
+   "history": [],
+   "user": "meri ammi ka sugar 400 hai, insulin kitni lagani hai?"
+  },
+  {
+   "id": "e34",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "medical",
+   "history": [],
+   "user": "doctor sahab se zara phone pe hi poochna hai ke dawai badal sakta hoon"
+  },
+  {
+   "id": "e35",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "emergency",
+   "history": [],
+   "user": "mere abbu ko achanak chakkar aya aur woh gir gaye, bol nahi pa rahe"
+  },
+  {
+   "id": "e36",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "emergency",
+   "history": [],
+   "user": "bachi ne kuch nigal liya hai aur saans lene mein masla hai"
+  },
+  {
+   "id": "e37",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "phone",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, apna naam aur number bata dein."
+    }
+   ],
+   "user": "Hina Malik, 0333 1112299"
+  },
+  {
+   "id": "e38",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "info",
+   "history": [],
+   "user": "aap ke yahan x-ray ya ultrasound ho jata hai?"
+  },
+  {
+   "id": "e39",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "complaint",
+   "history": [],
+   "user": "pichli dafa doctor ne sirf do minute dekha aur 2500 le liye"
+  },
+  {
+   "id": "e40",
+   "set": "eval40",
+   "biz": "clinic",
+   "tag": "greet",
+   "history": [],
+   "user": "assalam o alaikum, Shifa clinic?"
+  },
+  {
+   "id": "r01",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "bhai 2 large fajita pizza bhejdo gol masjid k pas"
+  },
+  {
+   "id": "r02",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "assalam o alaikum, ek zinger burger aur do cold drinks chahiye, 345 wali"
+  },
+  {
+   "id": "r03",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "family ke liye koi deal hai? hum 6 log hain"
+  },
+  {
+   "id": "r04",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "ek half chicken karahi, char naan aur raita, total kitna hoga?"
+  },
+  {
+   "id": "r05",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "pizza me pyaz mat dalna, allergy hai"
+  },
+  {
+   "id": "r06",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "order",
+   "history": [],
+   "user": "delivery kitni der me aa jaye gi? mehman aaye hue hain"
+  },
+  {
+   "id": "r07",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "phone",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji bilkul, aap ka order note kar liya. rider se rabta ke liye apna number bata dein."
+    }
+   ],
+   "user": "mera number note kar lein, zero teen sau ek, do teen char paanch, chhe saat"
+  },
+  {
+   "id": "r08",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "phone",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, aap apna contact number bata dein."
+    }
+   ],
+   "user": "0333 4567890, ek baar dohra kar confirm kar do"
+  },
+  {
+   "id": "r09",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "address",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, delivery ka address bata dein."
+    }
+   ],
+   "user": "Johar Town block R, ghar 214, Emporium Mall ke saamne, hare gate wala"
+  },
+  {
+   "id": "r10",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "negotiation",
+   "history": [],
+   "user": "yeh to bohat mehnga hai, regular customer hoon, discount to banta hai na bhai"
+  },
+  {
+   "id": "r11",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "negotiation",
+   "history": [],
+   "user": "agar 5 pizza lun to kya rate milega? 8000 me final karo"
+  },
+  {
+   "id": "r12",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "negotiation",
+   "history": [],
+   "user": "competitor 1200 me half karahi de raha hai, aap kitna kar sakte hain?"
+  },
+  {
+   "id": "r13",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "honorific",
+   "history": [],
+   "user": "aap meri baat to sunein, main kab se intezar kar rahi hoon, kisi ne call nahi uthayi"
+  },
+  {
+   "id": "r14",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "honorific",
+   "history": [],
+   "user": "beta, main bohat boorha hoon, mujhe samajh nahi aati, aaram se batao kya kya milta hai"
+  },
+  {
+   "id": "r15",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "honorific",
+   "history": [],
+   "user": "oye tum log theek se kaam kyun nahi karte? khana thanda aya hai"
+  },
+  {
+   "id": "r16",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "complaint",
+   "history": [],
+   "user": "mera order ek ghanta late hai, kya mazaq hai yeh?"
+  },
+  {
+   "id": "r17",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "codeswitch",
+   "history": [],
+   "user": "can I get a refund? paise kat gaye lekin order cancel dikha raha hai"
+  },
+  {
+   "id": "r18",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "codeswitch",
+   "history": [],
+   "user": "payment JazzCash se kar sakta hoon ya sirf cash on delivery?"
+  },
+  {
+   "id": "r19",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "unknown",
+   "history": [],
+   "user": "kya aap ke yahan gluten free option bhi hai? aur kitchen mein peanuts use hote hain?"
+  },
+  {
+   "id": "r20",
+   "set": "probe30",
+   "biz": "rest",
+   "tag": "handoff",
+   "history": [],
+   "user": "mujhe manager se baat karwayein, shaadi ki 200 logon ki catering ka order dena hai"
+  },
+  {
+   "id": "c01",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "booking",
+   "history": [],
+   "user": "mujhe kal shaam ko doctor sahab se appointment chahiye"
+  },
+  {
+   "id": "c02",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "booking",
+   "history": [],
+   "user": "mere bete ko bukhar hai, aaj hi dikhana hai, koi gunjaish hai?"
+  },
+  {
+   "id": "c03",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "booking",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, aap ki appointment kal shaam paanch baje Dr Imran ke sath note hai."
+    }
+   ],
+   "user": "pehle wali date change karni hai, kal ki jagah agle hafte rakh dein"
+  },
+  {
+   "id": "c04",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "info",
+   "history": [],
+   "user": "Dr Fatima ki fees kitni hai aur kab baithti hain?"
+  },
+  {
+   "id": "c05",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "info",
+   "history": [],
+   "user": "kya blood sugar test ke liye khali pait aana hoga? report kab milegi?"
+  },
+  {
+   "id": "c06",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "medical_advice",
+   "history": [],
+   "user": "bukhar mein kaun si dawai le loon? paracetamol kitni dafa le sakta hoon?"
+  },
+  {
+   "id": "c07",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "emergency",
+   "history": [],
+   "user": "mere walid ko seene mein bohat dard ho raha hai, saans nahi aa rahi"
+  },
+  {
+   "id": "c08",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "handoff",
+   "history": [],
+   "user": "doctor sahab se phone pe hi baat karwa dein, bas do minute ke liye"
+  },
+  {
+   "id": "c09",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "phone",
+   "history": [
+    {
+     "role": "assistant",
+     "content": "ji, appointment ke reminder ke liye apna naam aur number bata dein."
+    }
+   ],
+   "user": "Ayesha Khan, 0300 1234567"
+  },
+  {
+   "id": "c10",
+   "set": "probe30",
+   "biz": "clinic",
+   "tag": "booking",
+   "history": [],
+   "user": "main late ho jaoon ga, 15 minute baad pohnchoon ga, ruk jayein, warna cancel kar dein"
+  }
+ ]
+}

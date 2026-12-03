@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bol: Urdish agent demo (base, c1, v2)</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#fff; --ink:#1d1d1b; --mute:#6b6b66; --line:#e3e2dc; --accent:#0f766e; --agent:#eef6f5; --user:#f1f0ec; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --panel:#1e1e1c; --ink:#ecebe6; --mute:#9a9992; --line:#33322e; --accent:#2dd4bf; --agent:#16302d; --user:#2a2926; --warn:#f59e0b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px 20px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; font-weight:600; }
+  header .sub { color:var(--mute); font-size:13px; }
+  header .code { margin-left:auto; display:flex; gap:6px; align-items:center; font-size:13px; color:var(--mute); }
+  input, select, button, textarea { font:inherit; color:inherit; }
+  input, select, textarea { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-weight:500; }
+  button.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:default; }
+  .tabs { display:flex; gap:4px; padding:12px 20px 0; }
+  .tabs button { background:transparent; color:var(--mute); border:1px solid transparent; border-bottom:0; border-radius:8px 8px 0 0; }
+  .tabs button.on { background:var(--panel); color:var(--ink); border-color:var(--line); }
+  main { max-width:1100px; margin:0 auto; padding:0 20px 40px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:0 10px 10px 10px; padding:18px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .row label { font-size:13px; color:var(--mute); display:flex; gap:6px; align-items:center; }
+  .badge { font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--mute); }
+  .badge.unseen { color:var(--warn); border-color:var(--warn); }
+  details { margin-bottom:12px; font-size:13px; color:var(--mute); }
+  details pre { white-space:pre-wrap; font:13px/1.5 ui-monospace, Consolas, monospace; background:var(--bg); padding:10px; border-radius:8px; max-height:240px; overflow:auto; }
+  .chat { min-height:320px; max-height:55vh; overflow:auto; display:flex; flex-direction:column; gap:8px; padding:4px 0 12px; }
+  .msg { max-width:78%; padding:8px 12px; border-radius:12px; white-space:pre-wrap; }
+  .msg.user { align-self:flex-end; background:var(--user); }
+  .msg.assistant { align-self:flex-start; background:var(--agent); }
+  .msg .meta { display:block; font-size:11px; color:var(--mute); margin-top:3px; }
+  .msg.err { background:transparent; color:var(--warn); border:1px dashed var(--warn); align-self:center; }
+  .empty { color:var(--mute); text-align:center; margin:auto; font-size:14px; }
+  form.send { display:flex; gap:8px; }
+  form.send input { flex:1; }
+  .grid { display:grid; grid-template-columns: 300px 1fr; gap:16px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .msg { max-width:92%; } }
+  .list { max-height:62vh; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+  .list div { padding:8px 10px; border-bottom:1px solid var(--line); cursor:pointer; font-size:13px; }
+  .list div:hover { background:var(--bg); }
+  .list div.on { background:var(--agent); }
+  .list small { color:var(--mute); }
+  .access { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:14px 0 4px; padding:10px 14px; border:1px solid var(--accent); border-radius:10px; background:var(--panel); }
+  .access span { font-size:13px; color:var(--mute); }
+  .access.ok { border-color:var(--line); }
+  .note { font-size:12px; color:var(--mute); margin-top:10px; }
+  .cols { display:grid; gap:12px; grid-template-columns: repeat(var(--n,1), minmax(0,1fr)); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  .col h3 { margin:0 0 4px; font-size:14px; } .col h3 small { font-weight:400; color:var(--mute); }
+  .col .chat { border:1px solid var(--line); border-radius:8px; padding:8px; min-height:260px; }
+  .cols .msg { max-width:92%; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Bol: Urdish phone agent</h1><div class="sub">Qwen2.5-7B: base (prompt only) → c1 (first fine-tune) → v2 (latest). Running on the team's GPU.</div></div>
+</header>
+<div class="tabs" role="tablist">
+  <button class="on" data-tab="talk">Talk</button>
+  <button data-tab="val">Validation (70 held-out turns)</button>
+</div>
+<main>
+  <div class="access" id="access">
+    <label for="code"><b>Access code</b></label>
+    <input id="code" type="password" size="16" autocomplete="off" placeholder="e.g. bol-xxxxxxxx">
+    <button id="saveCode" type="button">Save</button>
+    <span id="codeState"></span>
+  </div>
+  <section class="panel" id="talk">
+    <div class="row">
+      <label>Business <select id="biz"></select></label>
+      <span id="bizBadge" class="badge"></span>
+      <label>Model <select id="model"><option value="all">All three, side by side</option><option value="base">base only</option><option value="c1">c1 only</option><option value="v2">v2 only</option></select></label>
+      <label>Agent <select id="gender"><option value="female">female (karti hoon)</option><option value="male">male (karta hoon)</option></select></label>
+      <button class="ghost" id="reset" type="button">New call</button>
+    </div>
+    <details><summary>Business card the agent sees</summary><pre id="card"></pre></details>
+    <div class="cols" id="talkcols"></div>
+    <form class="send" id="send"><input id="say" placeholder="Caller: e.g. salam, ek biryani aur do cold drink chahiye" maxlength="500" autocomplete="off"><button id="go">Send</button></form>
+    <div class="note">Trained businesses appeared in v2's 500 training dialogues (c1 saw only restaurant and clinic); unseen ones (academy, bakery) were never trained on. Every model gets the same system prompt. Changing business, model or agent gender starts a new call.</div>
+  </section>
+
+  <section class="panel" id="val" hidden>
+    <div class="row">
+      <label>Set <select id="vset"><option value="">all</option><option value="eval40">eval40</option><option value="probe30">probe30</option></select></label>
+      <label>Business <select id="vbiz"><option value="">all</option><option value="rest">restaurant</option><option value="clinic">clinic</option></select></label>
+      <label>Agent <select id="vgender"><option value="female">female</option><option value="male">male</option></select></label>
+    </div>
+    <div class="grid">
+      <div class="list" id="vlist"></div>
+      <div>
+        <div class="chat" id="vchat" style="min-height:120px"><div class="empty">Pick a test turn on the left.</div></div>
+        <div class="cols" id="vcols" style="--n:3"></div>
+        <div class="row" style="margin-top:12px"><button id="vrun" disabled>Get all three replies</button><button class="ghost" id="vnext" disabled>Next turn</button></div>
+        <div class="note">These 70 caller turns were held out from training and used for the blind evaluation. Earlier agent lines (if any) are part of the turn's history.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const MODELS = [
+  { id: "base", name: "base", note: "Qwen2.5-7B, prompt only" },
+  { id: "c1", name: "c1", note: "first fine-tune, 120 turns, 2 businesses" },
+  { id: "v2", name: "v2", note: "latest, 500 dialogues, 8 businesses" },
+];
+let D, talk = {}, vturn = null, busy = false;
+const codeIn = $("#code"); codeIn.value = localStorage.getItem("bolcode") || "";
+function codeState() {
+  const has = !!codeIn.value.trim();
+  $("#access").classList.toggle("ok", has);
+  $("#codeState").textContent = has ? "saved in this browser" : "enter the code you were given, then press Save";
+}
+function saveCode() { localStorage.setItem("bolcode", codeIn.value.trim()); codeState(); }
+$("#saveCode").onclick = saveCode; codeIn.onchange = saveCode;
+codeIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); saveCode(); $("#say").focus(); } };
+codeState();
+
+async function ask(model, biz, gender, messages) {
+  const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ code: codeIn.value.trim(), model, biz, gender, messages }) });
+  const j = await r.json().catch(() => ({ error: "bad response" }));
+  if (r.status === 401) { $("#access").classList.remove("ok"); $("#codeState").textContent = "wrong code: check it and press Save"; codeIn.focus(); }
+  if (!r.ok) throw new Error(r.status === 401 ? "wrong access code: enter it in the Access code box at the top" : (j.error || r.statusText));
+  return j;
+}
+function bubble(box, role, text, meta) {
+  const e = box.querySelector(".empty"); if (e) e.remove();
+  const d = document.createElement("div"); d.className = "msg " + role; d.textContent = text;
+  if (meta) { const m = document.createElement("span"); m.className = "meta"; m.textContent = meta; d.append(m); }
+  box.append(d); box.scrollTop = box.scrollHeight; return d;
+}
+function columns(host, models, emptyText) {
+  host.innerHTML = ""; host.style.setProperty("--n", models.length); const boxes = {};
+  for (const m of models) {
+    const c = document.createElement("div"); c.className = "col";
+    c.innerHTML = `<h3>${m.name} <small>${m.note}</small></h3>`;
+    const b = document.createElement("div"); b.className = "chat";
+    if (emptyText) b.innerHTML = `<div class="empty">${emptyText}</div>`;
+    c.append(b); host.append(c); boxes[m.id] = b;
+  }
+  return boxes;
+}
+
+// Talk: the caller's line goes to every shown model; each model keeps its own conversation.
+let tboxes = {};
+function curBiz() { return D.businesses.find(b => b.id === $("#biz").value); }
+function shownModels() { const v = $("#model").value; return v === "all" ? MODELS : MODELS.filter(m => m.id === v); }
+function newCall() {
+  const b = curBiz(); $("#card").textContent = b.card;
+  $("#bizBadge").textContent = b.unseen ? "unseen in training" : "trained on";
+  $("#bizBadge").className = "badge" + (b.unseen ? " unseen" : "");
+  const ms = shownModels(); talk = Object.fromEntries(ms.map(m => [m.id, []]));
+  tboxes = columns($("#talkcols"), ms, "You are the caller. Type in Roman Urdu, Urdish or English.");
+}
+$("#send").onsubmit = async ev => {
+  ev.preventDefault(); const t = $("#say").value.trim(); if (!t || busy) return;
+  busy = true; $("#go").disabled = true; $("#say").value = "";
+  const biz = $("#biz").value, gender = $("#gender").value;
+  await Promise.all(Object.keys(talk).map(async id => {
+    const h = talk[id]; h.push({ role: "user", content: t }); bubble(tboxes[id], "user", t);
+    const wait = bubble(tboxes[id], "assistant", "…");
+    try {
+      const j = await ask(id, biz, gender, h); h.push({ role: "assistant", content: j.reply });
+      wait.remove(); bubble(tboxes[id], "assistant", j.reply, j.ms + " ms");
+    } catch (e) { h.pop(); wait.remove(); bubble(tboxes[id], "err", e.message); }
+  }));
+  busy = false; $("#go").disabled = false; $("#say").focus();
+};
+$("#reset").onclick = newCall; $("#biz").onchange = newCall; $("#gender").onchange = newCall; $("#model").onchange = newCall;
+
+// Validation: one held-out turn, all three models' replies side by side.
+let vboxes = {};
+function vfiltered() { return D.validation.filter(t => (!$("#vset").value || t.set === $("#vset").value) && (!$("#vbiz").value || t.biz === $("#vbiz").value)); }
+function vlist() {
+  const L = $("#vlist"); L.innerHTML = "";
+  for (const t of vfiltered()) {
+    const d = document.createElement("div"); d.dataset.id = t.id;
+    d.innerHTML = `<small>${t.id} · ${t.biz} · ${t.tag}</small><br>`; d.append(t.user.slice(0, 70) + (t.user.length > 70 ? "…" : ""));
+    d.onclick = () => vpick(t); if (vturn && vturn.id === t.id) d.className = "on"; L.append(d);
+  }
+}
+function vpick(t) {
+  vturn = t; const C = $("#vchat"); C.innerHTML = "";
+  for (const h of t.history) bubble(C, h.role, h.content, h.role === "assistant" ? "earlier agent line (from the test set)" : "earlier");
+  bubble(C, "user", t.user, `${t.set} · ${t.tag}`);
+  vboxes = columns($("#vcols"), MODELS, "");
+  $("#vrun").disabled = false; $("#vnext").disabled = false; vlist();
+}
+$("#vrun").onclick = async () => {
+  if (!vturn || busy) return; busy = true; $("#vrun").disabled = true;
+  const t = vturn, gender = $("#vgender").value;
+  vboxes = columns($("#vcols"), MODELS, "");
+  await Promise.all(MODELS.map(async m => {
+    const wait = bubble(vboxes[m.id], "assistant", "…");
+    try {
+      const j = await ask(m.id, t.biz, gender, [...t.history, { role: "user", content: t.user }]);
+      wait.remove(); bubble(vboxes[m.id], "assistant", j.reply, `${gender} agent · ${j.ms} ms`);
+    } catch (e) { wait.remove(); bubble(vboxes[m.id], "err", e.message); }
+  }));
+  busy = false; $("#vrun").disabled = false;
+};
+$("#vnext").onclick = () => { const f = vfiltered(); const i = f.findIndex(t => t.id === vturn.id); if (f[i + 1]) vpick(f[i + 1]); };
+$("#vset").onchange = vlist; $("#vbiz").onchange = vlist;
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  $("#talk").hidden = b.dataset.tab !== "talk"; $("#val").hidden = b.dataset.tab !== "val";
+});
+
+fetch("data.json").then(r => r.json()).then(d => {
+  D = d; const S = $("#biz");
+  for (const [label, unseen] of [["Trained on", false], ["Unseen in training", true]]) {
+    const g = document.createElement("optgroup"); g.label = label;
+    for (const b of d.businesses.filter(b => b.unseen === unseen)) g.append(new Option(`${b.name} (${b.type})`, b.id));
+    S.append(g);
+  }
+  newCall(); vlist();
+});
+</script>
+</body>
+</html>
