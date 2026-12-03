@@ -13,3 +13,5 @@ Known issue: clips n01, n02, n04, n05, n06 of `c96c5c98` were recorded before th
 Correction, 2026-12-02: speaker `c96c5c98` is Ashna, not Esha. The 2026-11-25 entry said they were the same person; the project owner corrected this. Listening test v1 used Ashna's clips as its human reference; listening test v2 uses Esha's own held-out recordings and is unaffected.
 
 The identities and consents above are the project owner's statements, not independently verified. Ashna's recordings live in the Aiven database and in git-ignored `data/` folders only. Esha's recordings live in the training PC's `urdu-tts/data/esha` and on the `dev-esha` branch.
+
+2026-12-02: the project owner stated that Ashna (`c96c5c98`) consents to cloud processing of her benchmark clips. Her 42 scored clips were sent to ElevenLabs Scribe v2 (speech-to-text) for the Arm A comparison; the transcripts are in `data/stt_scribe.tsv` and `results/asr_scribe.tsv`. ElevenLabs output is used for evaluation only, never for training.

@@ -75,17 +75,25 @@ def main() -> None:
     ap.add_argument("--device", default=None)
     ap.add_argument("--manifest", type=Path, default=DATA / "manifest.tsv")
     ap.add_argument("--exclude-flagged", action="store_true", help="drop clips with QC flags")
+    ap.add_argument("--hyp-tsv", type=Path, default=None,
+                    help="score precomputed transcripts (columns wav, text; e.g. a cloud ASR such as ElevenLabs "
+                         "Scribe) instead of running --model; same normalisation and metrics")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
-    import torch
-    from transformers import pipeline
+    hyps = None
+    if args.hyp_tsv:
+        with open(args.hyp_tsv, encoding="utf-8-sig", newline="") as f:
+            hyps = {r["wav"]: r["text"] for r in csv.DictReader(f, delimiter="	")}
+    else:
+        import torch
+        from transformers import pipeline
 
-    device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
-    asr = pipeline(
-        "automatic-speech-recognition", model=args.model, device=device,
-        dtype=torch.float16 if device.startswith("cuda") else torch.float32,
-    )
+        device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+        asr = pipeline(
+            "automatic-speech-recognition", model=args.model, device=device,
+            dtype=torch.float16 if device.startswith("cuda") else torch.float32,
+        )
 
     with open(args.manifest, encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f, delimiter="\t") if r["ref"] and "invalid_stimulus" not in r["flags"]]
@@ -94,13 +102,18 @@ def main() -> None:
 
     out = []
     for r in rows:
-        audio = load_audio(DATA / r["wav"])
-        res = asr(
-            {"raw": audio, "sampling_rate": 16000},
-            return_timestamps=len(audio) / 16000 > 29,
-            generate_kwargs={"language": "urdu", "task": "transcribe", "no_repeat_ngram_size": 4},
-        )
-        raw_hyp = res["text"]
+        if hyps is not None:
+            if r["wav"] not in hyps:
+                continue
+            raw_hyp = hyps[r["wav"]]
+        else:
+            audio = load_audio(DATA / r["wav"])
+            res = asr(
+                {"raw": audio, "sampling_rate": 16000},
+                return_timestamps=len(audio) / 16000 > 29,
+                generate_kwargs={"language": "urdu", "task": "transcribe", "no_repeat_ngram_size": 4},
+            )
+            raw_hyp = res["text"]
         digits = r["group"] == "numbers"
         ref = comparable(r["ref"])
         hyp = comparable(raw_hyp, split_digits=digits)
