@@ -81,6 +81,10 @@ First audio in a BOL call arrives about 0.24 s after the text is sent.
 - Small differences between the two voices: the male model was trained before the pronunciation lists existed; the female voice was exported at epoch 119 (validation loss 0.440) although epoch 112 was slightly better (0.435).
 - **Next:** (1) record about 2 hours of a Pakistani female speaker (a 2,396-sentence casual script and a recording tool are ready) and fine-tune on it for the accent; (2) a blind listening test with 10-15 people (mean opinion score); (3) try a larger model (StyleTTS 2) for more natural speech; (4) a full live-call test in BOL.
 
+## Update: Pakistani voice (Esha)
+
+Sections 1-7 describe the earlier Rasa voices. Since then a Pakistani female voice has been trained on 6 h of Esha's recordings in total (an initial set, later extended), starting from the Rasa female voice, and published as `ur_PK-bol_esha-medium`. On the even-numbered half of 80 held-out sentences, used to pick its noise settings, it scores 6.8% CER and 22% WER (Whisper large-v3-turbo); see `../models/README.md`. A blind listening test page is built; its results are not reported yet.
+
 ## 8. Where things are
 
 - `audio/` has the listening material: for each voice, 12 test sentences spoken by **the original Piper voice, the real human recording, and our voice** (same numbering in each), plus a 30-second paragraph and 20 casual lines; `audio/progress_timeline/` shows the same paragraph from the original voice, through the failed podcast experiments, to the final voices.

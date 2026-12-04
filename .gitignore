@@ -9,3 +9,6 @@ bol/deploy/minio/s3-config.json
 
 # Python caches
 __pycache__/
+
+# Raw voice recordings are personal data: never commit them
+recordings/

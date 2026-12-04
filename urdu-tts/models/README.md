@@ -4,7 +4,7 @@ Three Piper (VITS, "medium", 22.05 kHz) voices fine-tuned for BOL. Each is an `.
 
 | File | Voice | Trained on | Epochs | SHA-256 of the `.onnx` |
 |---|---|---|---|---|
-| `ur_PK-bol_esha-medium.onnx` | female (Esha) | Esha's own recordings from the project recording tool, 1,690 sentences, 1.75 h; fine-tuned from the Rasa female voice | 110 (best validation mel) | `27b447fbf6cafd7ab7055d28b4a0fa8081cd66e68c1272e221de1e133d05a27a` |
+| `ur_PK-bol_esha-medium.onnx` | female (Esha) | Esha's own recordings from the project recording tool, 6 h in total (an initial set, later extended); fine-tuned from the Rasa female voice | 110 (best validation mel) | `27b447fbf6cafd7ab7055d28b4a0fa8081cd66e68c1272e221de1e133d05a27a` |
 | `ur_PK-bol_rasa_male-medium.onnx` | male | ai4bharat/Rasa Urdu male, 10.0 h (conversational, emotion, assistant-command styles) | 120 | `a01c8b39520d9d1b18870325005dd17405b15866e2d49b5c2be5e8654ea785d7` |
 | `ur_PK-bol_rasa_female-medium.onnx` | female | ai4bharat/Rasa Urdu female, 9.5 h (same styles) | 120 | `60abdb722cefcafab0b23d6c91f3f7196410807f3ff201edde38eda13e4b6a32` |
 
